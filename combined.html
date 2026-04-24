@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>AETHER_DEV | Engineering the Future</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&amp;family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-lowest": "#0e0d16",
+                      "on-surface-variant": "#c7c4d8",
+                      "on-tertiary-container": "#e3d5ff",
+                      "error-container": "#93000a",
+                      "secondary-container": "#03b5d3",
+                      "on-tertiary": "#3c0091",
+                      "on-primary-fixed": "#0f0069",
+                      "on-secondary": "#003640",
+                      "surface-tint": "#c3c0ff",
+                      "surface-dim": "#13121b",
+                      "surface": "#13121b",
+                      "secondary-fixed": "#acedff",
+                      "primary-container": "#4f46e5",
+                      "on-primary-container": "#dad7ff",
+                      "surface-container-low": "#1b1b24",
+                      "on-secondary-container": "#00424e",
+                      "secondary-fixed-dim": "#4cd7f6",
+                      "primary-fixed": "#e2dfff",
+                      "inverse-primary": "#4d44e3",
+                      "tertiary-fixed": "#e9ddff",
+                      "surface-container-highest": "#35343e",
+                      "on-secondary-fixed": "#001f26",
+                      "inverse-surface": "#e4e1ee",
+                      "on-error": "#690005",
+                      "outline-variant": "#464555",
+                      "on-error-container": "#ffdad6",
+                      "inverse-on-surface": "#302f39",
+                      "error": "#ffb4ab",
+                      "on-tertiary-fixed": "#23005c",
+                      "on-surface": "#e4e1ee",
+                      "outline": "#918fa1",
+                      "tertiary": "#d0bcff",
+                      "on-tertiary-fixed-variant": "#5516be",
+                      "secondary": "#4cd7f6",
+                      "background": "#13121b",
+                      "on-primary": "#1d00a5",
+                      "surface-container": "#1f1f28",
+                      "surface-variant": "#35343e",
+                      "tertiary-fixed-dim": "#d0bcff",
+                      "primary": "#c3c0ff",
+                      "on-background": "#e4e1ee",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "on-secondary-fixed-variant": "#004e5c",
+                      "tertiary-container": "#6f3dd9",
+                      "surface-container-high": "#2a2933",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "surface-bright": "#393842"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "gutter": "24px",
+                      "margin-desktop": "48px",
+                      "container-max": "1280px",
+                      "base": "8px",
+                      "margin-mobile": "16px"
+              },
+              "fontFamily": {
+                      "body-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "h1": ["Space Grotesk"],
+                      "h2": ["Space Grotesk"],
+                      "h3": ["Space Grotesk"],
+                      "display": ["Space Grotesk"],
+                      "label-sm": ["Inter"]
+              },
+              "fontSize": {
+                      "body-md": ["1rem", {"lineHeight": "1.6", "fontWeight": "400"}],
+                      "body-lg": ["1.125rem", {"lineHeight": "1.7", "fontWeight": "400"}],
+                      "h1": ["3rem", {"lineHeight": "1.2", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                      "h2": ["2.25rem", {"lineHeight": "1.3", "fontWeight": "600"}],
+                      "h3": ["1.5rem", {"lineHeight": "1.4", "fontWeight": "600"}],
+                      "display": ["4.5rem", {"lineHeight": "1.1", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                      "label-sm": ["0.875rem", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "500"}]
+              }
+            },
+          },
+        }
+    </script>
+    <style>
+        .glass-card {
+            background: rgba(22, 22, 36, 0.7);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+        }
+        .ambient-glow-indigo {
+            box-shadow: 0 0 40px -10px rgba(79, 70, 229, 0.2);
+        }
+        .ambient-glow-cyan {
+            box-shadow: 0 0 40px -10px rgba(76, 215, 246, 0.2);
+        }
+        .text-gradient-indigo {
+            background: linear-gradient(to right, #c3c0ff, #4cd7f6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .glow-hover:hover {
+            box-shadow: 0 0 20px 0 rgba(79, 70, 229, 0.2);
+        }
+        .neon-border-focus:focus {
+            outline: none;
+            border-color: #4cd7f6;
+            box-shadow: 0 0 10px rgba(76, 215, 246, 0.3);
+        }
+        .neon-star {
+            font-variation-settings: 'FILL' 1;
+            color: #acedff;
+            text-shadow: 0 0 8px rgba(172, 237, 255, 0.8);
+        }
+        .pulse-cyan {
+            animation: pulse-glow 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.6; transform: scale(1.1); }
+        }
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-white">
+    <!-- TopNavBar -->
+    <nav class="fixed top-0 w-full z-50 bg-[#161624]/70 backdrop-blur-xl border-b border-white/10 shadow-[0_8px_32px_0_rgba(79,70,229,0.15)] transition-all duration-300 ease-in-out">
+        <div class="flex justify-between items-center max-w-7xl mx-auto px-6 h-20">
+            <div class="text-2xl font-bold tracking-tighter text-white bg-clip-text text-transparent bg-gradient-to-r from-indigo-500 to-violet-500 font-h2">
+                AETHER_DEV
+            </div>
+            <div class="hidden md:flex items-center gap-8 font-['Space_Grotesk'] font-medium tracking-tight">
+                <a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 px-3 py-1 rounded-lg" href="#home">Home</a>
+                <a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 px-3 py-1 rounded-lg" href="#about">About</a>
+                <a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 px-3 py-1 rounded-lg" href="#services">Services</a>
+                <a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 px-3 py-1 rounded-lg" href="#portfolio">Portfolio</a>
+                <a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 px-3 py-1 rounded-lg" href="#testimonials">Testimonials</a>
+                <a class="text-slate-400 hover:text-white transition-colors hover:bg-white/5 px-3 py-1 rounded-lg" href="#contact">Contact</a>
+            </div>
+            <div class="flex items-center gap-4">
+                <span class="material-symbols-outlined text-slate-400 cursor-pointer hover:text-white transition-colors">language</span>
+                <button class="bg-primary-container text-white px-6 py-2.5 rounded-lg font-h3 text-sm tracking-wide hover:shadow-[0_0_20px_rgba(79,70,229,0.4)] transition-all">
+                    Get Started
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-20">
+        <!-- Home Section -->
+        <section id="home" class="relative overflow-hidden py-24 md:py-32">
+            <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[1000px] h-[600px] bg-primary/10 blur-[120px] rounded-full -z-10"></div>
+            <div class="max-w-7xl mx-auto px-6 text-center">
+                <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-primary/20 bg-primary/5 text-primary text-label-sm mb-8">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+                    </span>
+                    NEXT GENERATION INFRASTRUCTURE
+                </div>
+                <h1 class="font-display text-display max-w-4xl mx-auto mb-8 leading-[1.05]">
+                    Engineering the Future of <span class="text-gradient-indigo">Digital Experiences</span>
+                </h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto mb-12">
+                    We bridge the gap between visionary concepts and technical excellence, building the foundations for tomorrow's leading digital ecosystems.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button class="bg-gradient-to-r from-primary-container to-tertiary-container text-white px-10 py-4 rounded-xl font-h3 text-lg hover:shadow-[0_0_30px_rgba(79,70,229,0.4)] transition-all">
+                        View Our Work
+                    </button>
+                    <button class="glass-card text-white px-10 py-4 rounded-xl font-h3 text-lg border border-white/10 hover:bg-white/10 transition-all">
+                        Contact Us
+                    </button>
+                </div>
+            </div>
+            <!-- Hero Decorative Image -->
+            <div class="mt-20 max-w-6xl mx-auto px-6">
+                <div class="glass-card p-2 rounded-2xl ambient-glow-indigo">
+                    <img alt="Future Technology Visualization" class="w-full rounded-xl object-cover h-[400px] md:h-[600px]" data-alt="Modern abstract 3D digital interface with flowing luminous data streams and geometric structures in indigo and cyan neon colors" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCspxd5iNyWmzJpjT96vqrU88ESA462h8AEAusbneZ8LXE-YH7XaxUUGmBr01L6ewqSjUhMTCc5LsVF36DShKP5pTDa6qNr8N3ct2uL4BEMAfsJ-Pg6VNBOBVtAOl7_PJTIcJUZrxveseTG-ndq5C2VO-TrZ5EBxA_6wxfb1eOoyszEYwJ6GN1TuLBH7vV8lRUKeuqdgY2lVmqhwnvFqe7HEguJqvzyJlznNOht_2TqPO2fEuMvr2tLYamVxh97oqQ4wvQP7x8T7L0"/>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trusted By Section -->
+        <section class="py-16 border-y border-white/5 bg-surface-container-lowest">
+            <div class="max-w-7xl mx-auto px-6">
+                <p class="text-center font-label-sm text-slate-500 mb-12 tracking-widest uppercase">Trusted by industry titans</p>
+                <div class="flex flex-wrap justify-center items-center gap-12 md:gap-24 opacity-50 grayscale hover:grayscale-0 transition-all">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-4xl">rocket_launch</span>
+                        <span class="font-h3 text-xl">ASTRO_SYS</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-4xl">diversity_1</span>
+                        <span class="font-h3 text-xl">SYNAPSE</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-4xl">cloud_done</span>
+                        <span class="font-h3 text-xl">NEBULA_IX</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-4xl">security</span>
+                        <span class="font-h3 text-xl">FORTRESS</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Core Services Section -->
+        <section class="py-24 max-w-7xl mx-auto px-6">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-16 gap-6">
+                <div class="max-w-2xl">
+                    <h2 class="font-h2 text-h2 mb-4">Core Competencies</h2>
+                    <p class="text-body-lg text-on-surface-variant">Our multidisciplinary teams are experts in navigating the complexities of modern engineering.</p>
+                </div>
+                <div class="flex gap-2">
+                    <span class="h-1 w-12 bg-secondary rounded-full"></span>
+                    <span class="h-1 w-4 bg-white/10 rounded-full"></span>
+                    <span class="h-1 w-4 bg-white/10 rounded-full"></span>
+                </div>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <!-- Service 1 -->
+                <div class="glass-card p-8 rounded-2xl ambient-glow-cyan group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary border border-secondary/20">
+                        <span class="material-symbols-outlined text-3xl">terminal</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 mb-4 text-white">Web Development</h3>
+                    <p class="text-on-surface-variant text-body-md mb-6">
+                        High-performance architectural foundations built for scale, security, and exceptional speed using cutting-edge stacks.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Next.js &amp; React Ecosystems</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Scalable Cloud Infrastructure</li>
+                    </ul>
+                </div>
+                <!-- Service 2 -->
+                <div class="glass-card p-8 rounded-2xl ambient-glow-indigo group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center mb-6 text-primary border border-primary/20">
+                        <span class="material-symbols-outlined text-3xl">phone_iphone</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 mb-4 text-white">Mobile Applications</h3>
+                    <p class="text-on-surface-variant text-body-md mb-6">
+                        Native-feeling cross-platform mobile experiences that leverage the full potential of hardware capabilities.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> iOS &amp; Android Development</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-primary text-sm">check_circle</span> Real-time Data Sync</li>
+                    </ul>
+                </div>
+                <!-- Service 3 -->
+                <div class="glass-card p-8 rounded-2xl ambient-glow-cyan group hover:-translate-y-2 transition-all duration-300">
+                    <div class="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center mb-6 text-secondary border border-secondary/20">
+                        <span class="material-symbols-outlined text-3xl">draw</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 mb-4 text-white">UI/UX Design</h3>
+                    <p class="text-on-surface-variant text-body-md mb-6">
+                        User-centric design systems that prioritize intuition, accessibility, and high-conversion aesthetic principles.
+                    </p>
+                    <ul class="space-y-3 text-sm text-slate-400">
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Design System Creation</li>
+                        <li class="flex items-center gap-2"><span class="material-symbols-outlined text-secondary text-sm">check_circle</span> Interactive Prototyping</li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Projects Section -->
+        <section class="py-24 bg-surface-container-low">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-16">
+                    <h2 class="font-h2 text-h2 mb-4">Featured Projects</h2>
+                    <p class="text-body-lg text-on-surface-variant max-w-xl mx-auto">Exploring the frontiers of engineering across diverse digital landscapes.</p>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter h-auto md:h-[800px]">
+                    <!-- Project 1: Large -->
+                    <div class="md:col-span-8 glass-card rounded-2xl overflow-hidden group relative">
+                        <img alt="Cybersecurity Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Sleek cybersecurity interface with neon data visualizations, server clusters, and futuristic monitoring panels in dark mode" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDX1yI-ouhUy0a2_ihsXUtmN8u1rr5mQLHRXBM1vrvUfTCFJ0ycZHC_PFAR6wAejf4IMjre5FRz_xcL9WUTXXZ0wxbGdLiQKPJ2mdAQhxEDjafY3Lr1diUqR1bShKeIIPZ2tIPQpfPKPuSdvUrHEWLLNrJktytVJqoMp7AZNeIcGdXceFezU5soyf7IuqoPYj_0Jx7ojmqGNwOm0AybjydoD-2OJk19OnkKx_YO5oVE6IIsabrSS1E7-yDRpSY-DfXN8LzqZyx-9iM"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent p-10 flex flex-col justify-end">
+                            <span class="inline-block px-3 py-1 bg-secondary/20 text-secondary border border-secondary/30 rounded-full text-xs font-label-sm w-fit mb-4">CYBERSECURITY</span>
+                            <h4 class="font-h2 text-h2 text-white mb-2">AEGIS Shield-V</h4>
+                            <p class="text-slate-300 text-body-md max-w-md">Next-generation threat detection and mitigation platform for decentralized networks.</p>
+                        </div>
+                    </div>
+                    <!-- Project 2: Vertical Small -->
+                    <div class="md:col-span-4 glass-card rounded-2xl overflow-hidden group relative">
+                        <img alt="Fintech App" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Mobile application mockup showing complex financial graphs and asset tracking in a clean glassmorphic design" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCl2ngt0VsMnhHmD-aF2UaDyMIJzr-efclMPhzE5QO48Lb-TJiYZk3jNZdC2uZ3GmQcy79Lj5cL-5QBO90fnI6MEyJXOv1XqOnyZReJDaEurOdadZlSIOKpX4m1fHEG4ufcJX9qUo1QWaVgZFuJmA0XFBkDoQ90aYdl6BfsyTtTLmNue_ylS9isQgNZYPBpCWC_OMK8iXzquBo6bpEkCatHb2aj4KryaEzRkUpXyv3tCfjsVwhC6m4rhkd8UkOSYTPMPOp0_IMJDwM"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent p-10 flex flex-col justify-end">
+                            <span class="inline-block px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs font-label-sm w-fit mb-4">FINTECH</span>
+                            <h4 class="font-h3 text-h3 text-white mb-2">QuantFlow</h4>
+                            <p class="text-slate-300 text-body-md">Algorithmic trading interface for enterprise liquid assets.</p>
+                        </div>
+                    </div>
+                    <!-- Project 3: Horizontal Small -->
+                    <div class="md:col-span-4 glass-card rounded-2xl overflow-hidden group relative">
+                        <img alt="Network Infrastructure" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Glowing blue server rack cables and fiber optics in a high-tech data center environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDj8pu764Slag5SFr_b7SVydmRZ3JuyhpucFTNiZLjh4XqN5KiEd0O8k1WVPsfCnEIseyDwC7x0GmrzRZlvr0Nwx-CkEsFQqBgwd5WCow928DcOlw-NwU5YWf6BdznWZqEDPvN-JDhjEsvOX3zHGJA1R7GOFuZOCWDPa6Gb5cL4Q2ytYfdZEpT6Y5jDmgPTSPHTxIEC5Cu4MwREduoH6aD5F0ngF8kXD0yF6NsEDvcT-N9niusZ0GaJq1u4pa-Jj5BMYX23ow_NO4"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent p-10 flex flex-col justify-end">
+                            <span class="inline-block px-3 py-1 bg-secondary/20 text-secondary border border-secondary/30 rounded-full text-xs font-label-sm w-fit mb-4">INFRASTRUCTURE</span>
+                            <h4 class="font-h3 text-h3 text-white">NetCore Zero</h4>
+                        </div>
+                    </div>
+                    <!-- Project 4: Horizontal Large -->
+                    <div class="md:col-span-8 glass-card rounded-2xl overflow-hidden group relative">
+                        <img alt="AI Dashboard" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700" data-alt="Artificial intelligence data analysis screen with complex neural network diagrams and statistics" src="https://lh3.googleusercontent.com/aida-public/AB6AXuD-8ydV5D_8YkJ9REkwxkxUXjq7EvANCT1eCZLve2JkkzPv3mIVOhl5E-R2A2zwX1JibYP8gsUaSvB6Va_NknTudn9Ua7MxlwqY9w4PCnpZLXkMxQNoAQj3vZvFyCfNJsNhFog_8s5OdVjBpTxflpa50gEgNFrYNTW6qkCbimMblIKblLRm9TQVdtIHepWP7nAlWnOgGewp-5eEAQkKnXuMttDNJR6meh1E2hZd4UPRAiHCDLjAUZmG8t6xU8-SSHlHlHI50AQHDqg"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background via-background/40 to-transparent p-10 flex flex-col justify-end">
+                            <span class="inline-block px-3 py-1 bg-primary/20 text-primary border border-primary/30 rounded-full text-xs font-label-sm w-fit mb-4">ARTIFICIAL INTELLIGENCE</span>
+                            <h4 class="font-h2 text-h2 text-white mb-2">Oracle Intelligence</h4>
+                            <p class="text-slate-300 text-body-md max-w-md">Neural network visualization and training management system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+            <div class="grid md:grid-cols-2 gap-gutter mb-24">
+                <div class="glass-card p-10 rounded-2xl border-l-4 border-l-primary">
+                    <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-primary" data-icon="rocket_launch">rocket_launch</span>
+                    </div>
+                    <h3 class="font-h2 text-on-surface mb-4">The Mission</h3>
+                    <p class="font-body-md text-on-surface-variant leading-relaxed">
+                        To empower global enterprises through the deployment of resilient, scalable, and secure digital foundations. We bridge the gap between abstract requirements and high-performance execution, ensuring every bit of data serves a purpose.
+                    </p>
+                </div>
+                <div class="glass-card p-10 rounded-2xl border-l-4 border-l-secondary">
+                    <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center mb-6">
+                        <span class="material-symbols-outlined text-secondary" data-icon="visibility">visibility</span>
+                    </div>
+                    <h3 class="font-h2 text-on-surface mb-4">The Vision</h3>
+                    <p class="font-body-md text-on-surface-variant leading-relaxed">
+                        Visualizing a world where digital infrastructure is invisible yet omnipresent—providing seamless connectivity and computational power that accelerates human potential without friction or compromise.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Team Section -->
+            <div class="py-24 bg-surface-container-low/50">
+                <div class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop">
+                    <div class="text-center mb-16">
+                        <h2 class="font-h1 text-on-surface mb-4">Strategic Command</h2>
+                        <p class="font-body-md text-on-surface-variant">The architects behind our most ambitious deployments.</p>
+                    </div>
+                    <div class="grid md:grid-cols-3 gap-gutter">
+                        <!-- Member 1 -->
+                        <div class="glass-card rounded-2xl overflow-hidden group">
+                            <div class="h-64 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80" data-alt="professional portrait of a senior male executive with a short beard wearing a modern black turtleneck against a dark grey studio background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBk4AcCQgeQr2SIuAOS-Nj4g_uOzH42JXe3qoz8Peoir_pKXlFlFAh21NJk5O7XVob7opOL_mnLPusDVPmzCb7-ttb0sNlyPNqTn3OtXvrwJPY4mSGCxcz4rCOQ5LOYwo_en0N0c3ShafX0QCG-iaXywISPS30fEzQbB02ebIToZKBs4U6vdXLz0KsYDZcob8jPvOE8Z4251SlQlzZCuPd_eqyt03-JFrnfchx92-zRvl1j4NyQjo5MexWwz8Rwfay37QUrN_j0LU"/>
+                            </div>
+                            <div class="p-8">
+                                <h4 class="font-h3 text-on-surface mb-1">Marcus Thorne</h4>
+                                <span class="font-label-sm text-primary uppercase tracking-wider mb-4 block">Chief Executive Officer</span>
+                                <p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                                    Former lead architect at Nebula Systems. 20+ years of experience in distributed infrastructure.
+                                </p>
+                                <div class="flex gap-4">
+                                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">
+                                        <span class="material-symbols-outlined" data-icon="terminal">terminal</span>
+                                    </a>
+                                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">
+                                        <span class="material-symbols-outlined" data-icon="share">share</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Member 2 -->
+                        <div class="glass-card rounded-2xl overflow-hidden group">
+                            <div class="h-64 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80" data-alt="professional portrait of a confident female lead engineer with glasses and dark hair tied back, wearing a sleek blazer in a high-tech office setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAgbGMIhtGbLAzHfaeDpc1FTuLcmMUu8AI_5b6JxUbGDKKeU96MevS7rPvtOG9wt9jafMc13msqDHg26elO42YNtKWK2lJwM6V_vB1dbFqUn-7HegV-MtSgNO_ID1QKYfI-qLz_EcETeQ1NN5eXyz2nW8Ukdg6Lx-m-KK5-qEpoDjrW3YtsB5X2TRKq2jaVyVqVRBu-8Yv6UqHaOIUHVsC_PC002WhYTeg_BGgIHCtToIDf2UPEQM0XPbeM_8RdluYY5gFUyyYw_NA"/>
+                            </div>
+                            <div class="p-8">
+                                <h4 class="font-h3 text-on-surface mb-1">Dr. Elena Vance</h4>
+                                <span class="font-label-sm text-secondary uppercase tracking-wider mb-4 block">Lead Systems Engineer</span>
+                                <p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                                    Ph.D. in Computational Fluid Dynamics. Expert in high-availability cloud cluster management.
+                                </p>
+                                <div class="flex gap-4">
+                                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">
+                                        <span class="material-symbols-outlined" data-icon="database">database</span>
+                                    </a>
+                                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">
+                                        <span class="material-symbols-outlined" data-icon="share">share</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Member 3 -->
+                        <div class="glass-card rounded-2xl overflow-hidden group">
+                            <div class="h-64 overflow-hidden">
+                                <img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500 opacity-80" data-alt="portrait of a creative male design director with trendy glasses and a minimalist aesthetic, looking thoughtfully off-camera in a sunlit studio" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBamuNUuo13-jb0Mxvk-ioqTkYiWEUeE0mk074NhMI54Ntp875o5xOG_03GWiKx-0Vr_19i7v3d7GlEhH7l552CUfLfEJesvDlPqXPnxBQSJnuUnTI4Rnv4IoPhThjGl-Mkskhhx3YlclcaW1KB-w-7dz0DTsGLZ-82jjnI1KOVDguTiq_fNiPVmNfsOdwuIyZ0zdt9RmGCJPYqXvrvw31_nypSDBYI_SI4uMKcXQHezEgR2upj3jhcSemWdNiruQQar3ojBojH0Jc"/>
+                            </div>
+                            <div class="p-8">
+                                <h4 class="font-h3 text-on-surface mb-1">Kaelen Voss</h4>
+                                <span class="font-label-sm text-tertiary uppercase tracking-wider mb-4 block">Design Director</span>
+                                <p class="text-on-surface-variant text-sm mb-6 leading-relaxed">
+                                    Award-winning interaction designer focused on high-fidelity dashboard visualization and UX protocols.
+                                </p>
+                                <div class="flex gap-4">
+                                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">
+                                        <span class="material-symbols-outlined" data-icon="brush">brush</span>
+                                    </a>
+                                    <a class="text-on-surface-variant hover:text-secondary transition-colors" href="#">
+                                        <span class="material-symbols-outlined" data-icon="share">share</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Journey Section -->
+            <div class="py-24 px-margin-mobile md:px-margin-desktop max-w-7xl mx-auto">
+                <div class="text-center mb-20">
+                    <h2 class="font-h1 text-on-surface">The Evolution Protocol</h2>
+                    <div class="w-24 h-1 bg-gradient-to-r from-primary to-secondary mx-auto mt-6 rounded-full"></div>
+                </div>
+                <div class="relative">
+                    <!-- Timeline Line -->
+                    <div class="absolute left-1/2 -translate-x-1/2 h-full w-px bg-white/10 hidden md:block"></div>
+                    <!-- Event 1 -->
+                    <div class="flex flex-col md:flex-row items-center mb-24 relative">
+                        <div class="md:w-1/2 md:pr-12 text-right hidden md:block">
+                            <span class="font-display text-h1 text-primary/30">2020</span>
+                        </div>
+                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-primary ring-4 ring-primary/20 hidden md:block z-10"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="glass-card p-8 rounded-2xl glow-indigo">
+                                <span class="font-display text-h3 text-primary md:hidden mb-2 block">2020</span>
+                                <h4 class="font-h3 text-on-surface mb-2">Protocol Genesis</h4>
+                                <p class="text-on-surface-variant">AETHER_DEV established in a basement server room with a focus on edge computing optimization for logistics.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Event 2 -->
+                    <div class="flex flex-col md:flex-row items-center mb-24 relative">
+                        <div class="md:w-1/2 md:pr-12">
+                            <div class="glass-card p-8 rounded-2xl glow-cyan text-right border-r-4 border-r-secondary">
+                                <span class="font-display text-h3 text-secondary md:hidden mb-2 block">2022</span>
+                                <h4 class="font-h3 text-on-surface mb-2">The Node Expansion</h4>
+                                <p class="text-on-surface-variant">Successfully deployed the first decentralized grid for the Orion Financial Cluster, handling 1.2M transactions/sec.</p>
+                            </div>
+                        </div>
+                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-secondary ring-4 ring-secondary/20 hidden md:block z-10"></div>
+                        <div class="md:w-1/2 md:pl-12 hidden md:block">
+                            <span class="font-display text-h1 text-secondary/30">2022</span>
+                        </div>
+                    </div>
+                    <!-- Event 3 -->
+                    <div class="flex flex-col md:flex-row items-center relative">
+                        <div class="md:w-1/2 md:pr-12 text-right hidden md:block">
+                            <span class="font-display text-h1 text-tertiary/30">2024</span>
+                        </div>
+                        <div class="absolute left-1/2 -translate-x-1/2 w-4 h-4 rounded-full bg-tertiary ring-4 ring-tertiary/20 hidden md:block z-10"></div>
+                        <div class="md:w-1/2 md:pl-12">
+                            <div class="glass-card p-8 rounded-2xl border-l-4 border-l-tertiary">
+                                <span class="font-display text-h3 text-tertiary md:hidden mb-2 block">2024</span>
+                                <h4 class="font-h3 text-on-surface mb-2">Cognitive Core 1.0</h4>
+                                <p class="text-on-surface-variant">Integrating self-healing AI protocols into our core infrastructure deployments, achieving 99.999% uptime guarantees.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="services" class="py-24 max-w-7xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                <h2 class="font-h2 text-h2 mb-4">Our Services</h2>
+                <p class="text-body-lg text-on-surface-variant max-w-xl mx-auto">AETHER_DEV provides high-end technical execution for visionary companies. We build the digital backbone of the next generation.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter mb-32">
+                <!-- AI/ML -->
+                <div class="glass-card p-8 rounded-xl glow-shadow-indigo group hover:border-primary/40 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center bg-primary-container/20 rounded-lg mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-primary text-3xl" data-icon="neurology">neurology</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 text-white mb-4">AI / ML</h3>
+                    <p class="text-on-surface-variant text-body-md">
+                        Custom neural networks and predictive models designed for high-scale enterprise automation and intelligence.
+                    </p>
+                </div>
+                <!-- Web Development -->
+                <div class="glass-card p-8 rounded-xl glow-shadow-cyan group hover:border-secondary/40 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center bg-secondary-container/20 rounded-lg mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-secondary text-3xl" data-icon="language">language</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 text-white mb-4">Web Development</h3>
+                    <p class="text-on-surface-variant text-body-md">
+                        Ultra-performant full-stack applications built with the latest reactive frameworks and edge-computing.
+                    </p>
+                </div>
+                <!-- Mobile Apps -->
+                <div class="glass-card p-8 rounded-xl glow-shadow-indigo group hover:border-primary/40 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center bg-primary-container/20 rounded-lg mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-primary text-3xl" data-icon="phone_iphone">phone_iphone</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 text-white mb-4">Mobile Apps</h3>
+                    <p class="text-on-surface-variant text-body-md">
+                        Native and cross-platform mobile experiences that prioritize biometric security and fluid motion.
+                    </p>
+                </div>
+                <!-- Cloud Infrastructure -->
+                <div class="glass-card p-8 rounded-xl glow-shadow-cyan group hover:border-secondary/40 transition-all duration-300">
+                    <div class="w-12 h-12 flex items-center justify-center bg-secondary-container/20 rounded-lg mb-6 group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-secondary text-3xl" data-icon="cloud_done">cloud_done</span>
+                    </div>
+                    <h3 class="font-h3 text-h3 text-white mb-4">Cloud Infrastructure</h3>
+                    <p class="text-on-surface-variant text-body-md">
+                        Architecting serverless ecosystems and Kubernetes clusters with zero-downtime deployment pipelines.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Process Timeline -->
+            <div class="overflow-hidden py-12">
+                <div class="text-center mb-16">
+                    <h2 class="font-h2 text-h2">Our Execution Loop</h2>
+                    <p class="text-on-surface-variant mt-2">A systematic journey from abstract concept to technical reality.</p>
+                </div>
+                <div class="relative max-w-5xl mx-auto px-4">
+                    <!-- Connecting Line -->
+                    <div class="absolute top-1/2 left-0 w-full h-[2px] neon-line -translate-y-1/2 hidden md:block"></div>
+                    <div class="relative flex flex-col md:flex-row justify-between items-center gap-12 md:gap-4">
+                        <!-- Step 1: Idea -->
+                        <div class="flex flex-col items-center group relative z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center border-indigo-500/50 glow-shadow-indigo mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-indigo-400 text-2xl" data-icon="lightbulb">lightbulb</span>
+                            </div>
+                            <span class="font-h3 text-lg text-white mb-1">Idea</span>
+                            <span class="text-on-surface-variant text-sm font-label-sm">Discovery &amp; Scope</span>
+                        </div>
+                        <!-- Step 2: Design -->
+                        <div class="flex flex-col items-center group relative z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center border-indigo-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-on-surface-variant text-2xl" data-icon="draw">draw</span>
+                            </div>
+                            <span class="font-h3 text-lg text-white mb-1">Design</span>
+                            <span class="text-on-surface-variant text-sm font-label-sm">UX &amp; Architecture</span>
+                        </div>
+                        <!-- Step 3: Development -->
+                        <div class="flex flex-col items-center group relative z-10">
+                            <div class="w-16 h-16 rounded-full bg-secondary-container flex items-center justify-center border-secondary shadow-[0_0_15px_#03b5d3] pulse-cyan mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-on-secondary-container text-2xl" data-icon="terminal">terminal</span>
+                            </div>
+                            <span class="font-h3 text-lg text-white mb-1">Development</span>
+                            <span class="text-on-surface-variant text-sm font-label-sm">Engineering Sprint</span>
+                        </div>
+                        <!-- Step 4: Testing -->
+                        <div class="flex flex-col items-center group relative z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center border-indigo-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-on-surface-variant text-2xl" data-icon="check_circle">check_circle</span>
+                            </div>
+                            <span class="font-h3 text-lg text-white mb-1">Testing</span>
+                            <span class="text-on-surface-variant text-sm font-label-sm">QA &amp; Security Audit</span>
+                        </div>
+                        <!-- Step 5: Delivery -->
+                        <div class="flex flex-col items-center group relative z-10">
+                            <div class="w-16 h-16 rounded-full glass-card flex items-center justify-center border-indigo-500/30 mb-4 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-on-surface-variant text-2xl" data-icon="rocket_launch">rocket_launch</span>
+                            </div>
+                            <span class="font-h3 text-lg text-white mb-1">Delivery</span>
+                            <span class="text-on-surface-variant text-sm font-label-sm">Cloud Deployment</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Portfolio Section -->
+        <section id="portfolio" class="py-24 max-w-7xl mx-auto px-6">
+            <div class="mb-16 text-center">
+                <h2 class="font-h2 text-h2 mb-4">Portfolio Gallery</h2>
+                <p class="text-on-surface-variant text-body-lg max-w-2xl mx-auto">Exploring the frontiers of digital engineering through meticulously crafted solutions in AI, Web, and Mobile ecosystems.</p>
+            </div>
+            <!-- Filter Controls -->
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <button class="px-6 py-2 rounded-full glass-card text-on-primary-container bg-primary-container/20 border-primary-container/50 font-label-sm uppercase tracking-widest transition-all">All Projects</button>
+                <button class="px-6 py-2 rounded-full glass-card text-on-surface-variant hover:text-primary-container hover:border-primary-container/30 font-label-sm uppercase tracking-widest transition-all">AI/ML</button>
+                <button class="px-6 py-2 rounded-full glass-card text-on-surface-variant hover:text-primary-container hover:border-primary-container/30 font-label-sm uppercase tracking-widest transition-all">Web Systems</button>
+                <button class="px-6 py-2 rounded-full glass-card text-on-surface-variant hover:text-primary-container hover:border-primary-container/30 font-label-sm uppercase tracking-widest transition-all">Mobile Edge</button>
+            </div>
+            <!-- Project Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+                <!-- Card 1 -->
+                <article class="group relative overflow-hidden rounded-xl glass-card glow-hover transition-all duration-500">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Neural network visualization" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="abstract neural network visualization with glowing nodes and data lines in neon indigo and cyan colors on a dark background" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDOxWUtAq8jB2j0GNv2tsGFSJUxw3rXB1aTR2X-Ip3PXjNPTPkvQeWTWkGOObf5OAUTP5vDYpGflI9D-uF_2w3JvKsPQcjDDjCxbx317giC8mDVudZRdui-4m3CFjVuQt8wnQJGItQhkG9wZD7pbh4wA3egumaVppu7eRWlnsQKlXsYrs10-t90wGbdqiO73t58qDjSE1kWqmvJW3IF9DnSHPtLRGaiEGG0D3dApmERu3IYWn0x7HchH5fBy3V4RAvQCfXtjOhIDTU"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/20 text-[10px] text-primary uppercase font-bold tracking-tighter">AI/ML</span>
+                            <span class="px-2 py-0.5 rounded bg-secondary-container/10 border border-secondary-container/20 text-[10px] text-secondary uppercase font-bold tracking-tighter">Active</span>
+                        </div>
+                        <h3 class="font-display text-h3 text-on-surface mb-2">Project Lumina</h3>
+                        <p class="text-on-surface-variant text-body-md line-clamp-2">Autonomous real-time anomaly detection for high-frequency financial trading environments.</p>
+                    </div>
+                    <!-- Hover Overlay -->
+                    <div class="absolute inset-0 bg-primary-container/80 backdrop-blur-md flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-8 text-center">
+                        <span class="material-symbols-outlined text-4xl text-white mb-4" data-icon="visibility">visibility</span>
+                        <h4 class="font-display text-xl text-white font-bold mb-4">Comprehensive AI Analysis</h4>
+                        <button class="px-8 py-3 bg-white text-primary-container font-display font-bold rounded-lg hover:bg-on-primary-container transition-colors shadow-lg">
+                            View Case Study
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 2 -->
+                <article class="group relative overflow-hidden rounded-xl glass-card glow-hover transition-all duration-500">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Cybersecurity infrastructure" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="digital infrastructure architecture with glass panels and blue light trails representing secure data transmission and cloud computing" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALVhQLx39n7nYywC7TYXQ14awiX-nKDtbu6t8ZbqphGq6Ka-lxgiSKVgFpoQeqG2oPFzveIXJzPwZi7w6wA4oasypok6BXpcwGSjC1aMVq3-t6Xcaq_kDCY76Wl6XPDk_sMB5s4F_pMD-sLUs4NU_m_aYXfloJDx0ZteRXrtBrjDxFbQ98M0xjM2zzysFMSAwU6mgoZmVmakO8fxu3u2zQLP44GJ7dkdiQMIrsylfsA_YzlPwIQssgqLRiWLpq-b7HOAdA_VbGjmQ"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/20 text-[10px] text-primary uppercase font-bold tracking-tighter">Web Systems</span>
+                        </div>
+                        <h3 class="font-display text-h3 text-on-surface mb-2">Nexus Core</h3>
+                        <p class="text-on-surface-variant text-body-md line-clamp-2">Decentralized asset management platform featuring zero-knowledge proof architecture.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-primary-container/80 backdrop-blur-md flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-8 text-center">
+                        <span class="material-symbols-outlined text-4xl text-white mb-4" data-icon="shield">shield</span>
+                        <h4 class="font-display text-xl text-white font-bold mb-4">Enterprise Grade Security</h4>
+                        <button class="px-8 py-3 bg-white text-primary-container font-display font-bold rounded-lg hover:bg-on-primary-container transition-colors shadow-lg">
+                            View Case Study
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 3 -->
+                <article class="group relative overflow-hidden rounded-xl glass-card glow-hover transition-all duration-500">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Mobile interface design" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="minimalist mobile application interface mockup on a high-tech glass device with soft glow lighting and violet accents" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBGipEjeTFGk3c-pS6apgQuBrDwlGLmRakJ07TMr5juNYCh_u0LpsQ174ayE-tXEChSfPPg80WM8R59oWlIM_c30Wyvby3txx0_7PEJsGwYjz1bUh2PRgIn9roYwTaFzp3psuNmnBMpmJzX40WHhUWKk4GhFlD8Q34F10Qh9U9MOXLrUA8hWqx6zRt82iLcvGbeLPWfx9h9a1FqXF2sgP9KnGkLavxGZcC87Cv5SC643ywaRnhdL3V8rT8BIa6lw0LKyo8xDTC5Dd4"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/20 text-[10px] text-primary uppercase font-bold tracking-tighter">Mobile Edge</span>
+                        </div>
+                        <h3 class="font-display text-h3 text-on-surface mb-2">Aura Health</h3>
+                        <p class="text-on-surface-variant text-body-md line-clamp-2">Next-gen biometric tracking app utilizing edge-computing for low-latency wellness insights.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-primary-container/80 backdrop-blur-md flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-8 text-center">
+                        <span class="material-symbols-outlined text-4xl text-white mb-4" data-icon="monitor_heart">monitor_heart</span>
+                        <h4 class="font-display text-xl text-white font-bold mb-4">Biometric Optimization</h4>
+                        <button class="px-8 py-3 bg-white text-primary-container font-display font-bold rounded-lg hover:bg-on-primary-container transition-colors shadow-lg">
+                            View Case Study
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 4 -->
+                <article class="group relative overflow-hidden rounded-xl glass-card glow-hover transition-all duration-500">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Server room data center" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="futuristic server room with cold blue lighting, glass partitions, and blinking fiber optic cables in a clean tech aesthetic" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxD9sjLJ05pXpfS68voYsvGQFW2nX77EMFSRchcGiDA364gapNQBzEZbDcYgatj3Ki-RxYuu1eXmeoITJCP8GxbvODCndHCEp0CfjI3BzduPnd825gisPXOZN5IvsFT66MjOM9dptj6afS6y1YGSs0DWNv4oCVcUm5FnoEd0HvLpx5xa5Mqp4gIMoHI1ZSLIhnYdPR4dptaGbWRl-oYjf_GSjmcym8l-jGwHHjbBqLcl5XIiIyDuzVSumzwy1ddWpnij7G1yy7LGU"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/20 text-[10px] text-primary uppercase font-bold tracking-tighter">Web Systems</span>
+                        </div>
+                        <h3 class="font-display text-h3 text-on-surface mb-2">Cloud Forge</h3>
+                        <p class="text-on-surface-variant text-body-md line-clamp-2">Automated CI/CD pipeline orchestration for hyperscale cloud-native deployments.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-primary-container/80 backdrop-blur-md flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-8 text-center">
+                        <span class="material-symbols-outlined text-4xl text-white mb-4" data-icon="settings_input_component">settings_input_component</span>
+                        <h4 class="font-display text-xl text-white font-bold mb-4">Infrastructure Scaling</h4>
+                        <button class="px-8 py-3 bg-white text-primary-container font-display font-bold rounded-lg hover:bg-on-primary-container transition-colors shadow-lg">
+                            View Case Study
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 5 -->
+                <article class="group relative overflow-hidden rounded-xl glass-card glow-hover transition-all duration-500">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Robotic arm" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="high-precision robotic arm in a laboratory setting with purple neon highlights and sleek metallic surfaces" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAbPO6Qbgd9h4_5y-3gtyW4EYSwnsEaHuynBOi-jqkRrpoSGtuv6W8lSNjzMRZ_D5bBV-Gx_7u3s-ELQ8rAEjWie-RyKfICIIlogTcCd4y4kmXCoYnWZfHAZTo3vUqD6oFs90xoTaClU3m0OpCodMxRvNZxc64H8FcuGI-Ec0qENd1KoTQ2MlnO09Bs8vFKnt7UOchsuG1cmQ0u49qsy3cHSMb6Z-30p4A1SUlViMdUiL1d-kRXkbBvA_bgCKF221DszBeSFoeBj0g"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/20 text-[10px] text-primary uppercase font-bold tracking-tighter">AI/ML</span>
+                        </div>
+                        <h3 class="font-display text-h3 text-on-surface mb-2">Kinetic OS</h3>
+                        <p class="text-on-surface-variant text-body-md line-clamp-2">Proprietary vision-based operating system for industrial robotic automation.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-primary-container/80 backdrop-blur-md flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-8 text-center">
+                        <span class="material-symbols-outlined text-4xl text-white mb-4" data-icon="precision_manufacturing">precision_manufacturing</span>
+                        <h4 class="font-display text-xl text-white font-bold mb-4">Autonomous Control</h4>
+                        <button class="px-8 py-3 bg-white text-primary-container font-display font-bold rounded-lg hover:bg-on-primary-container transition-colors shadow-lg">
+                            View Case Study
+                        </button>
+                    </div>
+                </article>
+                <!-- Card 6 -->
+                <article class="group relative overflow-hidden rounded-xl glass-card glow-hover transition-all duration-500">
+                    <div class="aspect-video overflow-hidden">
+                        <img alt="Abstract digital waves" class="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" data-alt="glowing fluid digital waves in violet and blue representing secure data encryption and streaming" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBN2-QBTwc3lZ7bbVCn3Ny9pWuCQ5fogBDW2PnEe80xvRO4XXNtgWYP-veP9NqMPq8q5Q4S_Fp6mqk6tKOFmwGAT1IbJMYthADMFWErNmTPb6yYG5b9uSPSaFiHURCvA4jh7ajLFZw8KwsxmSWpIvV-epT1moe4KRXfd7aGetahyCWhuim-T_jh5m447EWUnS0DB7tuBR78W9_peI87oyrY5t3Bp45mtE-WvP6zvVKespGLU6mmER8dzRLQ5I9gVp6KSMgWxY2DYKQ"/>
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center gap-2 mb-3">
+                            <span class="px-2 py-0.5 rounded bg-primary-container/10 border border-primary-container/20 text-[10px] text-primary uppercase font-bold tracking-tighter">Mobile Edge</span>
+                        </div>
+                        <h3 class="font-display text-h3 text-on-surface mb-2">Vortex Stream</h3>
+                        <p class="text-on-surface-variant text-body-md line-clamp-2">P2P encrypted video streaming protocol optimized for 5G mobile networks.</p>
+                    </div>
+                    <div class="absolute inset-0 bg-primary-container/80 backdrop-blur-md flex flex-col items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 p-8 text-center">
+                        <span class="material-symbols-outlined text-4xl text-white mb-4" data-icon="dynamic_feed">dynamic_feed</span>
+                        <h4 class="font-display text-xl text-white font-bold mb-4">Low Latency Flux</h4>
+                        <button class="px-8 py-3 bg-white text-primary-container font-display font-bold rounded-lg hover:bg-on-primary-container transition-colors shadow-lg">
+                            View Case Study
+                        </button>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Testimonials Section -->
+        <section id="testimonials" class="py-24 bg-surface-container-low/50">
+            <div class="max-w-7xl mx-auto px-6">
+                <div class="text-center mb-24 relative">
+                    <div class="absolute -top-24 left-1/2 -translate-x-1/2 w-96 h-96 bg-primary/10 blur-[120px] rounded-full pointer-events-none"></div>
+                    <h1 class="font-display text-display mb-6 bg-gradient-to-r from-white via-indigo-200 to-primary bg-clip-text text-transparent">Client Protocols</h1>
+                    <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mx-auto">
+                        Validating our architecture through the lens of industry leaders. We build partnerships grounded in technical precision and unwavering trust.
+                    </p>
+                </div>
+                <!-- Bento Grid Testimonials -->
+                <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter">
+                    <!-- Featured Testimonial -->
+                    <div class="md:col-span-8 glass-card rounded-xl p-8 flex flex-col justify-between group transition-all duration-300">
+                        <div>
+                            <div class="flex gap-1 mb-6">
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                            </div>
+                            <blockquote class="font-h2 text-h2 mb-8 text-on-surface leading-tight">
+                                "AETHER_DEV didn't just build our infrastructure; they redefined how we approach data scaling. Their neural link integration was seamless."
+                            </blockquote>
+                        </div>
+                        <div class="flex items-center justify-between border-t border-white/5 pt-8">
+                            <div class="flex items-center gap-4">
+                                <img class="w-14 h-14 rounded-full border-2 border-primary/30" data-alt="professional portrait of a male tech executive with a confident expression in a high-tech office environment" src="https://lh3.googleusercontent.com/aida-public/AB6AXuChWNy1CdzlaYdNrOgchvGxKzXDxuyIFJh9ZqPxg7cvKYooBthEN1SGUyD0A5qaJwCZ72Zymv0z5Fv0BUNRtH5h7pi30twiy6ZBZPrXIWzxArwHn82URV2zYgDYJjS5lN0hBh5A12j9DVR5qpRNeB1RFIgxZ-6PYMcZS5cZdX1clsEYukocC0m6wa__RrDOQhQA0UHhCaLH8jO3VDFKq0oDy4mZvgRCWQtqVb5eJLpza6l5e4ATHJmJQf_WKI8DwNnyW7QAPR6okRw"/>
+                                <div>
+                                    <p class="font-h3 text-h3 text-on-surface">Marcus Thorne</p>
+                                    <p class="font-label-sm text-label-sm text-secondary uppercase tracking-widest">CTO, Nexus Corp</p>
+                                </div>
+                            </div>
+                            <img class="h-8 opacity-40 grayscale group-hover:grayscale-0 group-hover:opacity-100 transition-all" data-alt="minimalist tech company logo for Nexus Corp in flat white vector style" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjLrYtyDICy9Uv19RLpefypsNt3WOhhRSE03Kc6ne6kNc60tED_B_7n_JrFv2nupGbqe8EjQXc7J5pPZqXSp2rrEqsJnY6ARaOTB5CHACAEQ7QOfn6GgkWG-Qm4GAm_vn3YpZsIARlVEBburVdr24JapqbVZROK5mRGR4-u_m0GpLDnoEXav1kBCGAD4SOX5XQJobb7rjIKsFf5-dVheEfR-cVTYoBNzXo4lDqwG6tzNw80ySbAVGc2se3lhMrJzpFw6Q5NNK0LTY"/>
+                        </div>
+                    </div>
+                    <!-- Secondary Card -->
+                    <div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col justify-between group transition-all duration-300">
+                        <div>
+                            <div class="flex gap-1 mb-6">
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                            </div>
+                            <blockquote class="font-body-lg text-body-lg mb-8 text-on-surface-variant italic">
+                                "The level of transparency during the dev cycle was unprecedented. A true command center experience."
+                            </blockquote>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <img class="w-12 h-12 rounded-full border border-secondary/30" data-alt="professional portrait of a female software architect in a minimalist modern setting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCTGC90g_vwYjwwfesmMdsRD9lVa8nRNFQkUexA5Gh5utvnzmiRX5lT40TyyHuR0sG2zDfC9UPp_rPk99idFiVD-qHqvkDud0KUh3WsBaqfGJbNAQs44m59P5Ix0bZYz62_Qxngf8VGpXLRVr4H2AWfrBuqhaghMHBnSsvXv_ctE7GLV9B68EN_8655KtQNMwVIEp5fmAUqdLWBbVHXYI51XpxRR7g5c48X47hGON76IEbX7SrhyeyFziS1nSGm3PZTBfoYkF--8M"/>
+                            <div>
+                                <p class="font-h3 text-h3 text-sm text-on-surface">Elena Rodriguez</p>
+                                <p class="font-label-sm text-[10px] text-tertiary uppercase">Lead Dev, Synthetix</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Third Card -->
+                    <div class="md:col-span-4 glass-card rounded-xl p-8 flex flex-col justify-between group transition-all duration-300">
+                        <div>
+                            <div class="flex gap-1 mb-6">
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                            </div>
+                            <blockquote class="font-body-lg text-body-lg mb-8 text-on-surface-variant">
+                                "Future-proof engineering at its finest. They solved bottlenecks we hadn't even encountered yet."
+                            </blockquote>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <img class="w-12 h-12 rounded-full border border-primary/30" data-alt="professional portrait of a man in tech casual attire with soft background lighting" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB79PuHV-Tbn25vjE3-uf54FxfbxFhBbL5U2lyhhFKo5a_Ye-M4J2pVorPMGsNENy9_eHFKroshA-2nFZgkOLBoSDjfY-e78zgVFhahCujwvEPSp_pA7-reC191umk06AHndS_FMy_mOk_y36lhQxwLuT2S_Plgpid6so_3VMnyt0sQAABe-ioEXMwiS7xl3cRPxv6UszgDzlFGEqUyWpgvZCd6a4_mwx9bM6pmezT_ILMPEZz6CC65d399XU-t1fviPXl9xNeLzbg"/>
+                            <div>
+                                <p class="font-h3 text-h3 text-sm text-on-surface">David Chen</p>
+                                <p class="font-label-sm text-[10px] text-secondary uppercase">Product VP, Arca Systems</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Fourth Featured Card -->
+                    <div class="md:col-span-8 glass-card rounded-xl p-8 flex flex-col md:flex-row gap-8 items-center group transition-all duration-300">
+                        <div class="w-full md:w-1/3 h-full min-h-[200px] rounded-lg overflow-hidden relative">
+                            <img class="absolute inset-0 w-full h-full object-cover" data-alt="futuristic server room with blue ambient lighting and glass panels reflecting digital data" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDg2MOBRx2NieuBbyX5LjnSLunFpBvaiX3Xx6q12f5Z8aGtn7rY5NbwQrEIj_G57ad9D7_A4u2kAwF1J0grpf8wbHsrD537ypA-BDKaPPKJgT7Pmt7_j35k4Ep2hHHmTmZ2DP6jGueIkprgwXrsLMolDf1ELGkkHiirqkPzybfHVugDh9bFnQzarKC5w_zfKdZlzrI8uPEtAyHtzxC6Rm26EAoHVUbTkxSGACBJZ29o1sqHPK_XknNpgPfbhTWxofMxs3_bTJ9HBEA"/>
+                            <div class="absolute inset-0 bg-gradient-to-t from-background/80 to-transparent"></div>
+                        </div>
+                        <div class="w-full md:w-2/3 flex flex-col justify-center">
+                            <div class="flex gap-1 mb-4">
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                                <span class="material-symbols-outlined neon-star">star</span>
+                            </div>
+                            <blockquote class="font-h3 text-h3 mb-6 text-on-surface">
+                                "Their attention to security protocols within the development lifecycle is what sets them apart in the high-stakes infrastructure space."
+                            </blockquote>
+                            <div class="flex items-center gap-4">
+                                <div>
+                                    <p class="font-body-md font-bold text-on-surface">Sarah Jenkins</p>
+                                    <p class="font-label-sm text-label-sm text-primary uppercase">Security Lead, Aegis Global</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- Stats Ticker -->
+                <div class="mt-24 py-12 border-y border-white/5 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+                    <div>
+                        <p class="font-display text-h1 text-primary">500+</p>
+                        <p class="font-label-sm text-on-surface-variant uppercase">Protocols Deployed</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-h1 text-secondary">99.9%</p>
+                        <p class="font-label-sm text-on-surface-variant uppercase">Uptime Reliability</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-h1 text-tertiary">24/7</p>
+                        <p class="font-label-sm text-on-surface-variant uppercase">Neural Monitoring</p>
+                    </div>
+                    <div>
+                        <p class="font-display text-h1 text-secondary-fixed">15ms</p>
+                        <p class="font-label-sm text-on-surface-variant uppercase">Avg. Latency</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 max-w-7xl mx-auto px-6">
+            <div class="mb-16">
+                <h1 class="font-display text-display mb-4 text-white">Let's build the <span class="text-transparent bg-clip-text bg-gradient-to-r from-secondary to-primary">unimaginable</span>.</h1>
+                <p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Connect with our engineering elite to transform your technical vision into scalable digital infrastructure.</p>
+            </div>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+                <!-- Left Column: Contact Form -->
+                <div class="lg:col-span-7">
+                    <div class="glass-card p-8 rounded-xl relative overflow-hidden">
+                        <!-- Subtle inner glow -->
+                        <div class="absolute -top-24 -left-24 w-48 h-48 bg-primary/10 blur-[80px] rounded-full"></div>
+                        <form class="space-y-8 relative z-10">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-2">
+                                    <label class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-widest">Full Name</label>
+                                    <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-body-md text-white neon-border-focus transition-all" placeholder="John Architect" type="text"/>
+                                </div>
+                                <div class="space-y-2">
+                                    <label class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-widest">Email Address</label>
+                                    <input class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-body-md text-white neon-border-focus transition-all" placeholder="john@aether.dev" type="email"/>
+                                </div>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-widest">Subject</label>
+                                <select class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-body-md text-white neon-border-focus transition-all appearance-none">
+                                    <option>Project Inquiry</option>
+                                    <option>Technical Consultation</option>
+                                    <option>Partnership Proposal</option>
+                                    <option>Other</option>
+                                </select>
+                            </div>
+                            <div class="space-y-2">
+                                <label class="font-label-sm text-label-sm text-on-surface-variant block uppercase tracking-widest">Message</label>
+                                <textarea class="w-full bg-surface-container-lowest border border-outline-variant rounded-lg p-4 font-body-md text-white neon-border-focus transition-all resize-none" placeholder="Tell us about your technical roadmap..." rows="6"></textarea>
+                            </div>
+                            <button class="w-full py-4 bg-gradient-to-r from-indigo-600 to-violet-600 rounded-lg font-h3 text-white hover:shadow-[0_0_30px_rgba(79,70,229,0.4)] transition-all group flex items-center justify-center gap-2" type="submit">
+                                Initialize Transmission
+                                <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">send</span>
+                            </button>
+                        </form>
+                    </div>
+                </div>
+                <!-- Right Column: Info & Map -->
+                <div class="lg:col-span-5 space-y-gutter">
+                    <!-- Info Grid -->
+                    <div class="glass-card p-8 rounded-xl space-y-8">
+                        <h3 class="font-h3 text-h3 text-white">Direct Access</h3>
+                        <div class="space-y-6">
+                            <div class="flex items-start gap-4 group">
+                                <div class="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center text-secondary group-hover:bg-secondary group-hover:text-on-secondary transition-colors">
+                                    <span class="material-symbols-outlined">alternate_email</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Engineering Support</p>
+                                    <p class="font-body-lg text-white">core@aether.dev</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 group">
+                                <div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center text-primary group-hover:bg-primary group-hover:text-on-primary transition-colors">
+                                    <span class="material-symbols-outlined">location_on</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">HQ Location</p>
+                                    <p class="font-body-lg text-white">888 Silicon Way, Neo-Tokyo District<br/>San Francisco, CA 94105</p>
+                                </div>
+                            </div>
+                            <div class="flex items-start gap-4 group">
+                                <div class="w-12 h-12 rounded-lg bg-tertiary/10 flex items-center justify-center text-tertiary group-hover:bg-tertiary group-hover:text-on-tertiary transition-colors">
+                                    <span class="material-symbols-outlined">call</span>
+                                </div>
+                                <div>
+                                    <p class="font-label-sm text-label-sm text-on-surface-variant uppercase">Secure Line</p>
+                                    <p class="font-body-lg text-white">+1 (555) AETHER-0</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Dark Themed Map Placeholder -->
+                    <div class="glass-card rounded-xl overflow-hidden h-[300px] relative">
+                        <div class="absolute inset-0 bg-surface-container-lowest opacity-40 mix-blend-overlay z-10 pointer-events-none"></div>
+                        <img class="w-full h-full object-cover grayscale brightness-50 contrast-125" data-alt="abstract dark architectural blueprint map of a city grid with neon blue highlights and minimalist geometric patterns" data-location="San Francisco" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC1UK29pcEwx_EmgJ_MYT5XkbxojO81Au7gEaWJy5DgEWO5sq5pkl1VkA1uPxYCy_MkeDcVq9YdbwuqJ4mb11aGPapAVrWHoUEubswxIH9LRBvKzG0cv-mIN5NgJfipGpZWe1Z2qIqYjDucNkRufspzCPsawsKf14oz1VoYThpyu1zxNzpVpkHr-3vtH4jkY_j4CLmLa9NfUHklQbtIw3UkK_Qr9O0_dFGXQBSctXbNea99J6fvMpOwwv_FzAUaKF8hNyBo0_yTADY"/>
+                        <div class="absolute inset-0 bg-gradient-to-t from-background to-transparent z-10"></div>
+                        <div class="absolute bottom-6 left-6 z-20 flex items-center gap-3">
+                            <div class="w-3 h-3 bg-secondary rounded-full animate-pulse shadow-[0_0_10px_#4cd7f6]"></div>
+                            <span class="font-label-sm text-white tracking-widest uppercase">Node: SF_CENTRAL</span>
+                        </div>
+                        <!-- Decorative UI element -->
+                        <div class="absolute top-6 right-6 z-20 text-[10px] font-mono text-secondary/40 space-y-1">
+                            <p>LAT: 37.7749° N</p>
+                            <p>LNG: 122.4194° W</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- Social / Tech Ecosystem Section -->
+            <div class="mt-24 grid grid-cols-2 md:grid-cols-4 gap-gutter">
+                <div class="glass-card p-6 rounded-lg text-center hover:border-secondary/50 transition-colors cursor-pointer group">
+                    <p class="font-label-sm text-on-surface-variant group-hover:text-secondary transition-colors">GitHub</p>
+                </div>
+                <div class="glass-card p-6 rounded-lg text-center hover:border-primary/50 transition-colors cursor-pointer group">
+                    <p class="font-label-sm text-on-surface-variant group-hover:text-primary transition-colors">Twitter</p>
+                </div>
+                <div class="glass-card p-6 rounded-lg text-center hover:border-tertiary/50 transition-colors cursor-pointer group">
+                    <p class="font-label-sm text-on-surface-variant group-hover:text-tertiary transition-colors">LinkedIn</p>
+                </div>
+                <div class="glass-card p-6 rounded-lg text-center hover:border-secondary/50 transition-colors cursor-pointer group">
+                    <p class="font-label-sm text-on-surface-variant group-hover:text-secondary transition-colors">Discord</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section class="py-24 max-w-7xl mx-auto px-6">
+            <div class="glass-card rounded-[2rem] p-12 md:p-20 text-center relative overflow-hidden">
+                <div class="absolute -top-24 -right-24 w-64 h-64 bg-secondary/20 blur-[80px] rounded-full"></div>
+                <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-primary/20 blur-[80px] rounded-full"></div>
+                <h2 class="font-display text-h1 mb-6 relative z-10">Ready to build the future?</h2>
+                <p class="text-body-lg text-on-surface-variant max-w-xl mx-auto mb-10 relative z-10">
+                    Let's discuss how we can transform your complex technical challenges into competitive advantages.
+                </p>
+                <div class="flex flex-col sm:flex-row justify-center gap-4 relative z-10">
+                    <button class="bg-white text-background px-10 py-4 rounded-xl font-h3 text-lg hover:bg-slate-200 transition-all">
+                        Schedule a Strategy Session
+                    </button>
+                    <button class="border border-white/20 text-white px-10 py-4 rounded-xl font-h3 text-lg hover:bg-white/5 transition-all">
+                        Explore Methodology
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="w-full border-t border-white/10 bg-[#0B0B14]">
+        <div class="max-w-7xl mx-auto px-6 py-12 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex flex-col items-center md:items-start gap-4">
+                <div class="text-lg font-bold text-white font-h3">AETHER_DEV</div>
+                <p class="font-['Space_Grotesk'] text-sm text-slate-500">© 2024 AETHER_DEV. Engineering the Future.</p>
+            </div>
+            <div class="flex gap-8">
+                <a class="text-slate-500 hover:text-cyan-400 transition-colors font-body-md text-sm" href="#">Privacy Policy</a>
+                <a class="text-slate-500 hover:text-cyan-400 transition-colors font-body-md text-sm" href="#">Terms of Service</a>
+                <a class="text-slate-500 hover:text-cyan-400 transition-colors font-body-md text-sm" href="#">Twitter</a>
+                <a class="text-slate-500 hover:text-cyan-400 transition-colors font-body-md text-sm" href="#">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
